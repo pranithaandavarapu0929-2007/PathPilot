@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f8fc" />
+  <title>PathPilot — Find your next step</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="PathPilot home">
+        <span class="brand-mark">↗</span>
+        <span>path<span class="brand-accent">pilot</span></span>
+      </a>
+
+      <div>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="navigation" aria-label="Main navigation">
+          <button class="nav-button active" data-page="home">⌂ <span>Overview</span></button>
+          <button class="nav-button" data-page="careers">⌕ <span>Career explorer</span></button>
+          <button class="nav-button" data-page="roadmap">◈ <span>Skill roadmap</span></button>
+          <button class="nav-button" data-page="opportunities">▣ <span>Opportunities</span></button>
+          <button class="nav-button" data-page="profile">◉ <span>My profile</span></button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <strong>Your next step starts here</strong>
+          Small steps today can open up big career possibilities tomorrow.
+        </div>
+        <p class="sidebar-credit">HACKSPARK 2026 · EDUCATION &amp; CAREERS</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-button" id="menuButton" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb">Workspace <span>/</span> <strong id="pageName">Overview</strong></div>
+        </div>
+        <div class="avatar" id="avatar">S</div>
+      </header>
+
+      <!-- OVERVIEW -->
+      <section class="page active" id="home">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR STUDENT DASHBOARD</p>
+            <h1>Good day, <span id="greetingName">Student</span> 👋</h1>
+            <p class="subheading">One small step today brings your future closer.</p>
+          </div>
+          <button class="primary-button" data-open-page="careers">Explore careers ↗</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-heading">Saved careers <span class="stat-icon">✦</span></div>
+            <strong id="savedCareerCount">0</strong>
+            <small>Paths you’re curious about</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-heading">Skills completed <span class="stat-icon green">◈</span></div>
+            <strong id="completedSkillCount">0</strong>
+            <small>Keep learning at your pace</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-heading">Opportunities saved <span class="stat-icon orange">☆</span></div>
+            <strong id="savedOpportunityCount">0</strong>
+            <small>Ideas for your next step</small>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h2>A career to explore</h2>
+              <button class="text-button" data-open-page="careers">See careers →</button>
+            </div>
+            <div class="featured-career">
+              <div>
+                <span class="pill">POPULAR PATH</span>
+                <h3>UX / UI Designer</h3>
+                <p>Make digital experiences easier and more enjoyable for everyone.</p>
+                <button class="secondary-button" data-featured-career>Explore this path ↗</button>
+              </div>
+              <div class="featured-emoji" aria-hidden="true">🎨</div>
+            </div>
+            <div class="progress-heading">
+              <span>Your skill roadmap progress</span>
+              <span id="homeProgressText">0 / 4 done</span>
+            </div>
+            <div class="progress-track"><span id="homeProgressBar"></span></div>
+
+            <div class="section-heading">
+              <h2>Your learning steps</h2>
+              <button class="text-button" data-open-page="roadmap">Open roadmap →</button>
+            </div>
+            <div id="homeSteps"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h2>Opportunities to explore</h2>
+              <button class="text-button" data-open-page="opportunities">View board →</button>
+            </div>
+            <p class="demo-note">Example listings for demonstration purposes</p>
+            <div id="homeOpportunities"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CAREER EXPLORER -->
+      <section class="page" id="careers">
+        <h1 class="page-title">Find a career that fits you</h1>
+        <p class="subheading">Explore different paths and save the ones that spark your curiosity.</p>
+
+        <div class="toolbar">
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="careerSearch" type="search" placeholder="Search careers or skills…" />
+          </label>
+          <select id="careerCategory" aria-label="Filter by career area">
+            <option value="all">All career areas</option>
+            <option>Technology</option>
+            <option>Healthcare</option>
+            <option>Design</option>
+            <option>Finance</option>
+            <option>Environment</option>
+            <option>Education</option>
+          </select>
+          <select id="careerLevel" aria-label="Filter by experience">
+            <option value="all">Any experience</option>
+            <option>Beginner friendly</option>
+            <option>Some experience</option>
+          </select>
+        </div>
+
+        <div class="cards-grid" id="careerCards"></div>
+      </section>
+
+      <!-- SKILL ROADMAP -->
+      <section class="page" id="roadmap">
+        <h1 class="page-title">Your skill roadmap</h1>
+        <p class="subheading">Choose a career goal and make a learning plan at your own pace.</p>
+
+        <div class="toolbar goal-toolbar">
+          <label for="goalSelect">Career goal</label>
+          <select id="goalSelect">
+            <option>UX / UI Designer</option>
+            <option>Software Developer</option>
+            <option>Data Analyst</option>
+          </select>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h2 id="roadmapTitle">Your path to UX / UI Designer</h2>
+              <span class="pill" id="roadmapCount">0 / 4 complete</span>
+            </div>
+            <div id="roadmapSteps"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><h2>How to use your roadmap</h2></div>
+            <p class="body-copy">There’s no one perfect route into a career. Use these steps as a starting point, learn at your own pace, and adjust as you discover what interests you.</p>
+            <div class="tip-box">
+              <strong>Try this today</strong>
+              <p>Pick one step that feels manageable. Even a short learning session can help you build momentum.</p>
+            </div>
+            <div class="progress-heading">
+              <span>Overall progress</span><span id="roadmapPercent">0%</span>
+            </div>
+            <div class="progress-track"><span id="roadmapProgressBar"></span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- OPPORTUNITIES -->
+      <section class="page" id="opportunities">
+        <h1 class="page-title">Open doors, one opportunity at a time</h1>
+        <p class="subheading">Browse example internships, early-career roles, scholarships, and events.</p>
+
+        <div class="toolbar">
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="opportunitySearch" type="search" placeholder="Search roles or organisations…" />
+          </label>
+          <select id="opportunityType" aria-label="Filter by opportunity type">
+            <option value="all">All types</option>
+            <option>Internship</option>
+            <option>Entry-level job</option>
+            <option>Apprenticeship</option>
+            <option>Event</option>
+            <option>Scholarship</option>
+          </select>
+          <select id="opportunityLocation" aria-label="Filter by work style">
+            <option value="all">Any work style</option>
+            <option>Remote</option>
+            <option>Hybrid</option>
+            <option>On-site</option>
+          </select>
+        </div>
+
+        <div class="cards-grid" id="opportunityCards"></div>
+        <p class="demo-note footer-note">These are sample listings for this demo. Check an organisation’s official website for current opportunities and deadlines.</p>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="page" id="profile">
+        <h1 class="page-title">Your profile</h1>
+        <p class="subheading">Your details are stored in this browser on this device.</p>
+
+        <article class="panel profile-panel">
+          <div class="form-field">
+            <label for="profileName">What should we call you?</label>
+            <input id="profileName" type="text" maxlength="30" placeholder="Your first name" />
+          </div>
+          <div class="form-field">
+            <label for="studyLevel">What are you studying?</label>
+            <select id="studyLevel">
+              <option>High school</option>
+              <option>Undergraduate</option>
+              <option>Graduate</option>
+              <option>Recent graduate</option>
+              <option>Exploring options</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="interest">Which area interests you most?</label>
+            <select id="interest">
+              <option>Still exploring</option>
+              <option>Technology</option>
+              <option>Healthcare</option>
+              <option>Design</option>
+              <option>Finance</option>
+              <option>Environment</option>
+              <option>Education</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="profileGoal">Career goal</label>
+            <select id="profileGoal">
+              <option>UX / UI Designer</option>
+              <option>Software Developer</option>
+              <option>Data Analyst</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="workPreference">Preferred work style</label>
+            <select id="workPreference">
+              <option>Open to anything</option>
+              <option>Remote</option>
+              <option>Hybrid</option>
+              <option>On-site</option>
+            </select>
+          </div>
+          <button class="primary-button" id="saveProfile">Save my profile</button>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
